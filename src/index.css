@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   THEME TOKENS — RGB channels (for Tailwind <alpha-value> support)
+   Three modes: day (light), dark, eye (eye-protection / warm sepia)
+   Palette: white #FFFFFF, black #000000, light-grey #B0B0B0,
+            medium-grey #7D7D7D, dark-grey #4D4D4D
+   ============================================================ */
+
+:root,
+[data-theme='day'] {
+  --nm-paper: 255 255 255;     /* white — page bg */
+  --nm-surface: 255 255 255;   /* white — cards */
+  --nm-offwhite: 242 242 242;  /* near-white inset/hover */
+  --nm-ink: 0 0 0;            /* black — primary text + primary button bg */
+  --nm-charcoal: 77 77 77;    /* dark-grey — hover accent */
+  --nm-smoke: 77 77 77;       /* dark-grey — secondary text */
+  --nm-mist: 125 125 125;     /* medium-grey — muted text */
+  --nm-line: 176 176 176;     /* light-grey — borders */
+  --nm-grid: 226 226 226;     /* dot-grid */
+  --nm-rf-bg: 232 232 232;    /* react-flow background */
+  --nm-rf-edge: 176 176 176;  /* react-flow edge stroke */
+  --nm-scrollbar: 205 205 205;
+  --nm-theme-color: #ffffff;
+}
+
+[data-theme='dark'] {
+  --nm-paper: 0 0 0;          /* black — page bg */
+  --nm-surface: 77 77 77;     /* dark-grey #4D4D4D — cards */
+  --nm-offwhite: 102 102 102; /* hover lift (between dark & medium grey) */
+  --nm-ink: 255 255 255;      /* white — primary text + primary button bg */
+  --nm-charcoal: 176 176 176;/* light-grey — hover accent */
+  --nm-smoke: 176 176 176;   /* light-grey — secondary text */
+  --nm-mist: 125 125 125;     /* medium-grey — muted text */
+  --nm-line: 60 60 60;        /* border (darker than surface for visible edges) */
+  --nm-grid: 56 56 56;
+  --nm-rf-bg: 24 24 24;
+  --nm-rf-edge: 125 125 125;
+  --nm-scrollbar: 80 80 80;
+  --nm-theme-color: #000000;
+}
+
+[data-theme='eye'] {
+  /* Eye protection — warm sepia, low-glare */
+  --nm-paper: 245 236 216;    /* warm cream — page bg */
+  --nm-surface: 252 246 230;  /* lighter cream — cards */
+  --nm-offwhite: 236 224 198; /* warm inset/hover */
+  --nm-ink: 77 77 77;         /* dark-grey — text + primary button bg */
+  --nm-charcoal: 61 61 61;    /* darker grey — hover */
+  --nm-smoke: 77 77 77;       /* dark-grey — secondary text */
+  --nm-mist: 125 125 125;     /* medium-grey — muted text */
+  --nm-line: 205 190 162;     /* warm border */
+  --nm-grid: 225 213 188;
+  --nm-rf-bg: 232 222 200;
+  --nm-rf-edge: 180 165 130;
+  --nm-scrollbar: 205 190 162;
+  --nm-theme-color: #f5ecd8;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: rgb(var(--nm-paper));
+}
+
+body {
+  background: rgb(var(--nm-paper));
+  color: rgb(var(--nm-ink));
+  font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  letter-spacing: -0.011em;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: rgb(var(--nm-ink));
+  color: rgb(var(--nm-paper));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--nm-scrollbar));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--nm-paper));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--nm-charcoal));
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-paper transition-all duration-200 hover:bg-charcoal hover:shadow-lift active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-all duration-200 hover:border-ink hover:bg-offwhite active:scale-[0.98];
+  }
+
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-offwhite px-4 py-2.5 text-sm font-medium text-ink transition-all duration-200 hover:bg-line active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-xl2 border border-line bg-surface shadow-soft transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-smoke transition-colors;
+  }
+
+  .chip-solid {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-mist transition-all focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-mist;
+  }
+
+  .section-title {
+    @apply font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+  }
+
+  .nav-link {
+    @apply relative rounded-lg px-3 py-2 text-sm font-medium text-smoke transition-colors hover:text-ink hover:bg-offwhite;
+  }
+
+  .nav-link-active {
+    @apply text-ink bg-offwhite;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-line/50;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(127, 127, 127, 0.18), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+/* React Flow overrides — theme-aware */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls button {
+  background: rgb(var(--nm-surface)) !important;
+  border-color: rgb(var(--nm-line)) !important;
+  color: rgb(var(--nm-ink)) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+}
+.react-flow__controls button:hover {
+  background: rgb(var(--nm-offwhite)) !important;
+}
+.react-flow__minimap {
+  border-radius: 12px !important;
+  border: 1px solid rgb(var(--nm-line)) !important;
+  background: rgb(var(--nm-paper)) !important;
+}
+.react-flow__edge-path {
+  stroke: rgb(var(--nm-rf-edge));
+  stroke-width: 1.5;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path {
+  stroke: rgb(var(--nm-ink));
+  stroke-width: 2.5;
+}
+.react-flow__handle {
+  opacity: 0;
+}
+.react-flow__node {
+  font-family: 'Inter', sans-serif;
+}
+
+.nm-node {
+  cursor: pointer;
+}
+
+/* Theme transition smoothing for surface swaps */
+.card,
+.btn-primary,
+.btn-ghost,
+.btn-soft,
+.chip,
+.chip-solid,
+.input-field,
+header {
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: 0.25s;
+}
