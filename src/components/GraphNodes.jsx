@@ -10,7 +10,7 @@ export function NewsNode({ data, selected }) {
     <div className={cx(base, 'rounded-lg border-ink/30', selected && 'border-ink shadow-card')}>
       <Handle type="target" position={Position.Top} />
       <div className="flex items-center gap-1.5">
-        <div className="grid h-6 w-6 place-items-center rounded-md bg-ink text-paper">
+        <div className="nm-node-news-icon grid h-6 w-6 place-items-center rounded-md bg-ink text-paper">
           <FileText className="h-3.5 w-3.5" />
         </div>
         <span className="text-[10px] font-semibold uppercase tracking-wider text-mist">News</span>

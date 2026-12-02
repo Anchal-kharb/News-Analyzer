@@ -60,7 +60,7 @@ export default function Dashboard() {
             <h1 className="font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-ink animate-fade-up sm:text-5xl lg:text-6xl">
               Understand the News.
               <br />
-              <span className="text-charcoal">Connect the Knowledge.</span>
+              <span className="hero-accent text-charcoal">Connect the Knowledge.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-smoke animate-fade-up sm:text-lg" style={{ animationDelay: '120ms' }}>
               Turn everyday newspaper reading into exam-ready knowledge with AI-powered current

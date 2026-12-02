@@ -83,7 +83,7 @@ export default function Preparation() {
           </div>
           <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-line">
             <div
-              className="h-full rounded-full bg-ink transition-all duration-500"
+              className="progress-fill h-full rounded-full bg-ink transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>

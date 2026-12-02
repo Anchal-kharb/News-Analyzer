@@ -5,7 +5,7 @@ export default function Logo({ size = 'md', withText = true }) {
   const text = size === 'sm' ? 'text-base' : size === 'lg' ? 'text-2xl' : 'text-lg'
   return (
     <div className="flex items-center gap-2.5">
-      <div className={`${sz} grid place-items-center rounded-xl bg-ink text-paper shadow-soft`}>
+      <div className={`${sz} logo-mark grid place-items-center rounded-xl bg-ink text-paper shadow-soft`}>
         <Brain className={size === 'lg' ? 'h-6 w-6' : 'h-4.5 w-4.5'} strokeWidth={2.2} />
       </div>
       {withText && (

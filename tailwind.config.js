@@ -13,6 +13,9 @@ export default {
         smoke: 'rgb(var(--nm-smoke) / <alpha-value>)',
         mist: 'rgb(var(--nm-mist) / <alpha-value>)',
         line: 'rgb(var(--nm-line) / <alpha-value>)',
+        accent: 'rgb(var(--nm-accent) / <alpha-value>)',
+        'accent-bright': 'rgb(var(--nm-accent-bright) / <alpha-value>)',
+        'accent-soft': 'rgb(var(--nm-accent-soft) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
