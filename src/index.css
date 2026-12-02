@@ -330,3 +330,42 @@ header {
 [data-theme='dark'] .progress-fill {
   background-color: rgb(99 102 241) !important;
 }
+
+/* ============================================================
+   RAINBOW BODY TEXT — dark mode only
+   List items (facts, key points, references) cycle through the
+   rainbow: red → orange → amber → green → blue → violet.
+   Body paragraphs get a left-to-right rainbow gradient.
+   Existing blue/indigo accents (titles, labels, chips, buttons) are untouched.
+   ============================================================ */
+
+[data-theme='dark'] main p:not(.label-text):not(.section-title),
+[data-theme='dark'] main li {
+  transition: color 0.25s ease, -webkit-text-fill-color 0.25s ease;
+}
+
+/* List items: cycle rainbow down each list */
+[data-theme='dark'] main li:nth-of-type(6n+1) { color: #f87171; } /* red */
+[data-theme='dark'] main li:nth-of-type(6n+2) { color: #fb923c; } /* orange */
+[data-theme='dark'] main li:nth-of-type(6n+3) { color: #fbbf24; } /* amber */
+[data-theme='dark'] main li:nth-of-type(6n+4) { color: #4ade80; } /* green */
+[data-theme='dark'] main li:nth-of-type(6n+5) { color: #60a5fa; } /* blue */
+[data-theme='dark'] main li:nth-of-type(6n+6) { color: #c084fc; } /* violet */
+
+/* Body paragraphs: rainbow gradient flowing across the text */
+[data-theme='dark'] main p:not(.label-text):not(.section-title) {
+  background: linear-gradient(90deg, #f87171 0%, #fb923c 20%, #fbbf24 40%, #4ade80 60%, #60a5fa 80%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Links inside rainbow lists: inherit the rainbow color, indigo on hover */
+[data-theme='dark'] main li a {
+  color: inherit;
+}
+[data-theme='dark'] main li a:hover {
+  color: rgb(165 180 252);
+  -webkit-text-fill-color: rgb(165 180 252);
+}
